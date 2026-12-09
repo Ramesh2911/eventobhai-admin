@@ -41,7 +41,7 @@ async function request<T = any>(path: string, options: RequestInit = {}): Promis
 
   if (res.status === 401) {
     clearSession();
-    window.location.href = '/login';
+    window.location.href = '/admin/login';
     throw new ApiError('Session expired', 401);
   }
   if (!res.ok) {
@@ -74,7 +74,7 @@ export async function uploadFile<T = any>(path: string, file: File | Blob, field
 
   if (res.status === 401) {
     clearSession();
-    window.location.href = '/login';
+    window.location.href = '/admin/login';
     throw new ApiError('Session expired', 401);
   }
   if (!res.ok) throw new ApiError(json.message || `Upload failed (${res.status})`, res.status);
