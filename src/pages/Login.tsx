@@ -2,6 +2,17 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../app-context';
 import logo from '../assets/eventoBhai.jpeg';
+import {
+  ReportsIcon,
+  StoreIcon,
+  PagesIcon,
+  ShieldIcon,
+  PhoneIcon,
+  LockIcon,
+  EyeIcon,
+  EyeOffIcon,
+  ArrowRightIcon,
+} from '../components/icons';
 
 export default function Login() {
   const { login, toast } = useApp();
@@ -52,28 +63,28 @@ export default function Login() {
 
           <div className="feats">
             <div className="feat">
-              <span className="feat-ico" aria-hidden>📊</span>
+              <span className="feat-ico" aria-hidden><ReportsIcon /></span>
               <span>
                 <strong>Live GMV & revenue</strong>
                 <small>Dashboard updates as orders land</small>
               </span>
             </div>
             <div className="feat">
-              <span className="feat-ico" aria-hidden>🏪</span>
+              <span className="feat-ico" aria-hidden><StoreIcon /></span>
               <span>
                 <strong>Vendor approvals</strong>
                 <small>Verify shops & release settlements</small>
               </span>
             </div>
             <div className="feat">
-              <span className="feat-ico" aria-hidden>📄</span>
+              <span className="feat-ico" aria-hidden><PagesIcon /></span>
               <span>
                 <strong>SEO pages & menus</strong>
                 <small>Publish content in one click</small>
               </span>
             </div>
             <div className="feat">
-              <span className="feat-ico" aria-hidden>🛡️</span>
+              <span className="feat-ico" aria-hidden><ShieldIcon /></span>
               <span>
                 <strong>Role-based access</strong>
                 <small>Sub-admins & audit trail built in</small>
@@ -101,7 +112,7 @@ export default function Login() {
             <div className="field">
               <label htmlFor="phone">Phone</label>
               <div className="input-wrap">
-                <span className="input-ico" aria-hidden>📱</span>
+                <span className="input-ico" aria-hidden><PhoneIcon /></span>
                 <input
                   id="phone"
                   value={phone}
@@ -118,7 +129,7 @@ export default function Login() {
             <div className="field">
               <label htmlFor="password">Password</label>
               <div className="input-wrap">
-                <span className="input-ico" aria-hidden>🔒</span>
+                <span className="input-ico" aria-hidden><LockIcon /></span>
                 <input
                   id="password"
                   type={showPwd ? 'text' : 'password'}
@@ -134,7 +145,7 @@ export default function Login() {
                   onClick={() => setShowPwd((v) => !v)}
                   aria-label={showPwd ? 'Hide password' : 'Show password'}
                 >
-                  {showPwd ? '🙈' : '👁️'}
+                  {showPwd ? <EyeOffIcon /> : <EyeIcon />}
                 </button>
               </div>
             </div>
@@ -145,21 +156,10 @@ export default function Login() {
                   <span className="spinner" aria-hidden /> Signing in…
                 </>
               ) : (
-                <>Sign in <span className="arr">→</span></>
+                <>Sign in <span className="arr"><ArrowRightIcon /></span></>
               )}
             </button>
           </form>
-
-          <div className="hint">
-            <strong>Demo:</strong> 9999999999 / Admin@123
-            <br />
-            Sub-admin accounts can also sign in here.
-          </div>
-
-          <div className="secure-strip">
-            <span aria-hidden>🔐</span>
-            HTTPS · OTP-backed sessions · refresh-token rotation
-          </div>
         </div>
       </section>
     </div>
